@@ -1,32 +1,89 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="Script JS/script.js"></script>
-  <link rel="icon" href="Images/mclaren-icon.png">
-  <title>Meu carrinho</title>
+  <title>Carrinho · McLaren Store</title>
+  <link rel="icon" href="img/mclaren-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/produtos.js" defer></script>
+  <script src="js/app.js" defer></script>
 </head>
+<body class="pg-carrinho">
+  <main class="pagina">
+    <h1 class="titulo-pagina">Carrinho de compras</h1>
+    <div id="conteudo-carrinho"></div>
+  </main>
 
-<body>
+  <script>
+    let cupom = null; // { codigo, pct }
+    const CUPONS = { PAPAYA10: 10 };
 
-  <section>
-    <h1>Carrinho de Compras</h1>
-    <a href="index.html"><button>Voltar para página inicial</button></a>
-    <button onclick="remover()" class="add-cart">Remover do carrinho</button>
+    // Chamada por atualizarCarrinhoUI() sempre que o carrinho muda
+    function renderPaginaCarrinho() {
+      const raiz = document.getElementById("conteudo-carrinho");
+      const itens = Carrinho.itens();
+      if (!itens.length) {
+        raiz.innerHTML = `<div class="vazio vazio-largo">
+          <span class="material-symbols-outlined">shopping_bag</span>
+          <p>Seu carrinho está vazio.</p><a class="btn" href="index.html#produtos">Ir para a loja</a></div>`;
+        return;
+      }
+      const sub = Carrinho.subtotal();
+      const desconto = cupom ? sub * cupom.pct / 100 : 0;
+      const frete = sub >= FRETE_GRATIS ? 0 : 29.9;
+      const total = sub - desconto + frete;
 
-    <label for="lista-carrinho" class="content">
-      <ol id="lista-carrinho" class="list"></ol>
-    </label>
-    <label for="preco">
-      <ol id="preco"></ol>
-    </label>
-    <label for="preco-total"></label>
-    <script>
-      carregarCarrinho();
-    </script>
+      raiz.innerHTML = `
+        <div class="carrinho-layout">
+          <div class="carrinho-lista">
+            ${barraFrete(sub)}
+            <div id="lista">${itens.map(linhaItem).join("")}</div>
+            <div class="carrinho-acoes">
+              <a href="index.html#produtos" class="link-voltar">
+                <span class="material-symbols-outlined">arrow_back</span> Continuar comprando</a>
+              <button class="link-remover" id="esvaziar">Esvaziar carrinho</button>
+            </div>
+          </div>
+          <aside class="resumo">
+            <h2>Resumo do pedido</h2>
+            <div class="linha-total"><span>Subtotal (${Carrinho.quantidade()} itens)</span><span>${brl(sub)}</span></div>
+            ${cupom ? `<div class="linha-total desconto"><span>Cupom ${cupom.codigo}</span><span>−${brl(desconto)}</span></div>` : ""}
+            <div class="linha-total"><span>Frete</span><span>${frete ? brl(frete) : "Grátis"}</span></div>
+            <div class="linha-total total"><span>Total</span><strong>${brl(total)}</strong></div>
+            <p class="parcelas">ou 6x de ${brl(total / 6)} sem juros</p>
+            <form class="cupom" id="form-cupom">
+              <input name="c" placeholder="Cupom de desconto" aria-label="Cupom de desconto" value="${cupom ? cupom.codigo : ""}">
+              <button class="btn btn-contorno">Aplicar</button>
+            </form>
+            <p class="dica">Dica: experimente o cupom <strong>PAPAYA10</strong>.</p>
+            <button class="btn btn-bloco btn-grande" id="finalizar">Finalizar compra</button>
+          </aside>
+        </div>`;
 
+      ligarControles(document.getElementById("lista"));
+      document.getElementById("esvaziar").onclick = () => {
+        if (confirm("Remover todos os itens do carrinho?")) Carrinho.limpar();
+      };
+      document.getElementById("form-cupom").onsubmit = (e) => {
+        e.preventDefault();
+        const codigo = e.target.c.value.trim().toUpperCase();
+        if (CUPONS[codigo]) { cupom = { codigo, pct: CUPONS[codigo] }; toast(`Cupom ${codigo} aplicado!`); }
+        else { cupom = null; toast("Cupom inválido"); }
+        renderPaginaCarrinho();
+      };
+      document.getElementById("finalizar").onclick = () => {
+        Carrinho.limpar();
+        raiz.innerHTML = `<div class="vazio vazio-largo sucesso">
+          <span class="material-symbols-outlined">check_circle</span>
+          <h2>Pedido realizado!</h2>
+          <p>Obrigado pela compra. (Este é um projeto de estudo: nenhuma cobrança foi feita.)</p>
+          <a class="btn" href="index.html">Voltar à loja</a></div>`;
+      };
+    }
+  </script>
 </body>
-
 </html>

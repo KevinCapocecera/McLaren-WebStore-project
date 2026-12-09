@@ -1,121 +1,127 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="Styles CSS/mobile.css">
-  <link rel="stylesheet" href="Styles CSS/desktop.css">
-  <script src="Script JS/script.js"></script>
-  <link rel="icon" href="Images/mclaren-icon.png">
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-
-  <title>Mclaren Website</title>
+  <title>McLaren Store</title>
+  <link rel="icon" href="img/mclaren-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/produtos.js" defer></script>
+  <script src="js/app.js" defer></script>
 </head>
-
 <body>
   <main>
-    <header>
-      <div class="dropdown">
-        <a onclick="myFunction()" class="dropbtn material-symbols-outlined">Menu</a>
-        <div id="myDropdown" class="dropdown-content">
-          <a href="https://www.mclaren.com/racing/" target="_blank">Home</a>
-          <a href="https://cars.mclaren.com/br-pt" target="_blank">Cars</a>
-          <a href="https://racingcareers.mclaren.com/" target="_blank">Careers</a>
+    <section class="hero">
+      <img src="img/hero.jpg" alt="Carro de Fórmula 1 laranja papaya" class="hero-img">
+      <div class="hero-conteudo">
+        <span class="kicker">Coleção Team 2026</span>
+        <h1>Vista as<br><em>cores da equipe</em></h1>
+        <p>Camisetas, moletons e acessórios oficiais em laranja papaya. Do paddock para o seu dia a dia.</p>
+        <div class="hero-acoes">
+          <a href="#produtos" class="btn">Comprar agora</a>
+          <a href="produto.html?id=jaqueta-team" class="btn btn-contorno">Ver a jaqueta da equipe</a>
         </div>
-      </div>
-
-    </header>
-    <section>
-      <nav>
-        <input type="text" placeholder=" O que você procura?" class="search"></input>
-        <button onclick="search()" id="search-button"><img src="Images/lupa.png" alt="search" class="lupa"></button>
-      </nav>
-
-      <div class="container">
-
-        <div class="bone">
-
-          <a href="bone-mclaren.html">
-            <img src="Images/bone.png" alt="bone" id="bone-img">
-          </a>
-        </div>
-
-        <a href="bone-mclaren.html">
-          <p>Boné McLaren Team <br> R$50,00</p>
-        </a>
-
-        <div class="moletom">
-          <a href="moletom-logo.html">
-            <img src="Images/moletom-laranja.png" alt="moletom-laranja" id="moletom-img">
-        </div>
-
-        <p>Moletom McLaren Team (Logo) <br> R$350,00</p>
-        </a>
-
-        <div class="camiseta-laranja">
-          <a href="camiseta-mclaren-team-laranja.html">
-            <img src="Images/camiseta1.png" alt="camiseta-laranja" id="camiseta-laranja-img">
-          </a>
-        </div>
-        <a href="camiseta-mclaren-team-laranja.html">
-          <p>Camiseta McLaren Team Laranja <br> R$150,00</p>
-        </a>
-        <div class="camiseta-branca">
-          <a href="camiseta-mclaren-team-branca.html">
-            <img src="Images/camiseta2.png" alt="camiseta-branca" id="camiseta-branca-img">
-          </a>
-        </div>
-        <a href="camiseta-mclaren-team-branca.html">
-          <p>Camiseta McLaren Team Branca <br> R$150,00</p>
-        </a>
-
-        <div class="moletom-laranja2">
-          <a href="moletom-laranja2.html">
-            <img src="Images/moletom-laranja2.png" alt="moletom-laranja2" id="moletom-laranja2-img">
-          </a>
-        </div>
-        <a href="moletom-laranja2.html">
-          <p>Moletom McLaren Team <br> R$350,00</p>
-        </a>
-        <div class="jaqueta">
-          <a href="jaqueta.html">
-            <img src="Images/jaqueta.png" alt="jaqueta-cinza" id="jaqueta-img">
-          </a>
-        </div>
-        <a href="jaqueta.html">
-          <p>Jaqueta McLaren Team <br> R$650,00</p>
-        </a>
-
-        <div class="touca">
-          <a href="touca.html">
-            <img src="Images/touca.png" alt="touca" id="touca-img">
-          </a>
-        </div>
-        <a href="touca.html">
-          <p>Touca McLaren Team <br> R$80,00</p>
-        </a>
-        <div class="gorro">
-          <a href="gorro.html">
-            <img src="Images/gorro.png" alt="gorro" id="gorro-img">
-          </a>
-        </div>
-        <a href="gorro.html">
-          <p>Gorro McLaren Team <br> R$70,00</p>
-        </a>
       </div>
     </section>
-    <footer>
-      <div class="footer">
-        <a href="https://www.mclaren.com/racing/" target="_blank"><img src="Images/mclaren-logo.png" alt="Mclaren Logo"
-            class="logo"></a>
+
+    <section class="beneficios">
+      <div><span class="material-symbols-outlined">local_shipping</span><p><strong>Frete grátis</strong> acima de R$ 400</p></div>
+      <div><span class="material-symbols-outlined">credit_card</span><p><strong>Até 6x</strong> sem juros</p></div>
+      <div><span class="material-symbols-outlined">autorenew</span><p><strong>Troca grátis</strong> em 30 dias</p></div>
+      <div><span class="material-symbols-outlined">verified</span><p><strong>Produtos</strong> oficiais</p></div>
+    </section>
+
+    <section class="secao" id="produtos">
+      <div class="secao-topo">
+        <div>
+          <span class="kicker">Loja</span>
+          <h2 id="titulo-lista">Todos os produtos</h2>
+        </div>
+        <div class="filtros" id="filtros" role="tablist"></div>
       </div>
-    </footer>
+      <div class="barra-lista">
+        <span id="contagem"></span>
+        <label>Ordenar:
+          <select id="ordenar">
+            <option value="destaque">Destaques</option>
+            <option value="menor">Menor preço</option>
+            <option value="maior">Maior preço</option>
+            <option value="nome">Nome (A–Z)</option>
+          </select>
+        </label>
+      </div>
+      <div class="grade" id="grade"></div>
+    </section>
 
-
-
+    <section class="banner">
+      <img src="img/hero.jpg" alt="" aria-hidden="true">
+      <div>
+        <span class="kicker">Inverno no paddock</span>
+        <h2>Agasalhos da equipe</h2>
+        <p>Moletons e a jaqueta usada nos boxes, feitos para dias frios de corrida.</p>
+        <a href="index.html?cat=agasalhos#produtos" class="btn">Ver agasalhos</a>
+      </div>
+    </section>
   </main>
-</body>
 
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(location.search);
+      let categoria = CATEGORIAS[params.get("cat")] ? params.get("cat") : "todos";
+      const busca = (params.get("q") || "").trim().toLowerCase();
+      const grade = document.getElementById("grade");
+      const filtros = document.getElementById("filtros");
+      const ordenar = document.getElementById("ordenar");
+
+      filtros.innerHTML = Object.entries(CATEGORIAS).map(([k, v]) =>
+        `<button class="chip" data-cat="${k}" role="tab">${v}</button>`).join("");
+
+      function render() {
+        const semAcento = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+        let lista = PRODUTOS.filter((p) =>
+          (categoria === "todos" || p.categoria === categoria) &&
+          (!busca || semAcento(p.nome + " " + p.descricao).includes(semAcento(busca))));
+
+        const o = ordenar.value;
+        if (o === "menor") lista.sort((a, b) => a.preco - b.preco);
+        if (o === "maior") lista.sort((a, b) => b.preco - a.preco);
+        if (o === "nome") lista.sort((a, b) => a.nome.localeCompare(b.nome));
+        if (o === "destaque") lista.sort((a, b) => (b.destaque ? 1 : 0) - (a.destaque ? 1 : 0));
+
+        filtros.querySelectorAll(".chip").forEach((c) =>
+          c.classList.toggle("ativo", c.dataset.cat === categoria));
+        document.getElementById("titulo-lista").textContent = busca
+          ? `Resultados para “${params.get("q")}”`
+          : (categoria === "todos" ? "Todos os produtos" : CATEGORIAS[categoria]);
+        document.getElementById("contagem").textContent =
+          `${lista.length} ${lista.length === 1 ? "produto" : "produtos"}`;
+
+        grade.innerHTML = lista.length ? lista.map(cardProduto).join("") : `
+          <div class="vazio vazio-largo">
+            <span class="material-symbols-outlined">search_off</span>
+            <p>Nenhum produto encontrado.</p>
+            <a class="btn" href="index.html#produtos">Ver todos</a>
+          </div>`;
+      }
+
+      filtros.onclick = (e) => {
+        const c = e.target.closest(".chip");
+        if (!c) return;
+        categoria = c.dataset.cat;
+        const url = new URL(location);
+        categoria === "todos" ? url.searchParams.delete("cat") : url.searchParams.set("cat", categoria);
+        history.replaceState(null, "", url);
+        render();
+      };
+      ordenar.onchange = render;
+      render();
+      if (location.hash === "#produtos") {
+        requestAnimationFrame(() => document.getElementById("produtos").scrollIntoView());
+      }
+    });
+  </script>
+</body>
 </html>

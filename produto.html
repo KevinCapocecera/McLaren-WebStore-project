@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produto · McLaren Store</title>
+  <link rel="icon" href="img/mclaren-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/produtos.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="pagina" id="pagina-produto"></main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const raiz = document.getElementById("pagina-produto");
+      const p = porId(new URLSearchParams(location.search).get("id"));
+
+      if (!p) {
+        raiz.innerHTML = `<div class="vazio vazio-largo">
+          <span class="material-symbols-outlined">error</span>
+          <p>Produto não encontrado.</p><a class="btn" href="index.html">Voltar à loja</a></div>`;
+        return;
+      }
+      document.title = `${p.nome} · McLaren Store`;
+      const unico = p.tamanhos.length === 1;
+      let tamanho = unico ? p.tamanhos[0] : null;
+      let qtd = 1;
+
+      raiz.innerHTML = `
+        <nav class="migalhas">
+          <a href="index.html">Loja</a> /
+          <a href="index.html?cat=${p.categoria}#produtos">${CATEGORIAS[p.categoria]}</a> /
+          <span>${p.nome}</span>
+        </nav>
+        <div class="produto">
+          <div class="produto-img"><img src="${p.img}" alt="${p.nome}"></div>
+          <div class="produto-info">
+            ${p.destaque ? '<span class="selo selo-inline">Mais vendido</span>' : ""}
+            <h1>${p.nome}</h1>
+            <p class="produto-preco">${brl(p.preco)}</p>
+            <p class="parcelas">ou 6x de ${brl(p.preco / 6)} sem juros</p>
+            <p class="produto-desc">${p.descricao}</p>
+
+            <div class="opcao">
+              <span class="opcao-rotulo">Tamanho ${unico ? "" : '<em id="aviso-tam"></em>'}</span>
+              <div class="tamanhos" id="tamanhos">
+                ${p.tamanhos.map((t) => `<button class="tam ${unico ? "ativo" : ""}" data-t="${t}">${t}</button>`).join("")}
+              </div>
+            </div>
+
+            <div class="opcao">
+              <span class="opcao-rotulo">Quantidade</span>
+              <div class="qtd-controle qtd-grande">
+                <button id="menos" aria-label="Diminuir">−</button>
+                <span id="qtd">1</span>
+                <button id="mais" aria-label="Aumentar">+</button>
+              </div>
+            </div>
+
+            <button class="btn btn-bloco btn-grande" id="adicionar">
+              <span class="material-symbols-outlined">add_shopping_cart</span> Adicionar ao carrinho
+            </button>
+
+            <ul class="garantias">
+              <li><span class="material-symbols-outlined">local_shipping</span> Frete grátis acima de R$ 400</li>
+              <li><span class="material-symbols-outlined">autorenew</span> Troca grátis em até 30 dias</li>
+            </ul>
+          </div>
+        </div>
+        <section class="secao">
+          <div class="secao-topo"><h2>Você também pode gostar</h2></div>
+          <div class="grade">${PRODUTOS.filter((x) => x.id !== p.id)
+            .sort((a, b) => (b.categoria === p.categoria) - (a.categoria === p.categoria))
+            .slice(0, 4).map(cardProduto).join("")}</div>
+        </section>`;
+
+      document.getElementById("tamanhos").onclick = (e) => {
+        const b = e.target.closest(".tam");
+        if (!b) return;
+        tamanho = b.dataset.t;
+        document.querySelectorAll(".tam").forEach((x) => x.classList.toggle("ativo", x === b));
+        document.getElementById("aviso-tam").textContent = "";
+      };
+      const mostrarQtd = () => (document.getElementById("qtd").textContent = qtd);
+      document.getElementById("menos").onclick = () => { qtd = Math.max(1, qtd - 1); mostrarQtd(); };
+      document.getElementById("mais").onclick = () => { qtd = Math.min(10, qtd + 1); mostrarQtd(); };
+
+      document.getElementById("adicionar").onclick = () => {
+        if (!tamanho) {
+          document.getElementById("aviso-tam").textContent = "— escolha um tamanho";
+          document.getElementById("tamanhos").classList.add("tremer");
+          setTimeout(() => document.getElementById("tamanhos").classList.remove("tremer"), 400);
+          return;
+        }
+        Carrinho.adicionar(p.id, tamanho, qtd);
+        abrirGaveta();
+      };
+    });
+  </script>
+</body>
+</html>
